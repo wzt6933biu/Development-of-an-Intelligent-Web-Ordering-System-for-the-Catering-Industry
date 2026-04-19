@@ -12,13 +12,6 @@ import org.springframework.web.servlet.HandlerInterceptor;
 public class tokenItct implements HandlerInterceptor {
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
-//        String requestURI = request.getRequestURI();//获取请求路径
-//        if (requestURI.contains("/login")){//登录请求不拦截
-//            log.info("登录请求,放行");
-//            return true;//放行
-//
-//        }
-        //上面的可以省略，但是要在配置类中设置
 
         String token = request.getHeader("token");//获取请求头中的token
         if (token==null || token.isEmpty()){//令牌为空

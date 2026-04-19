@@ -24,7 +24,7 @@ public class Result {
         return result;
     }
 
-    public static Result error(String msg) {
+    public static Result error() {
         Result result = new Result();
         result.code = 0;
         return result;
