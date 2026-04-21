@@ -1,7 +1,9 @@
 package com.sun5hine.bieyun.service.serviceImpl;
 
 import com.sun5hine.bieyun.mapper.MerchantLoginMapper;
+import com.sun5hine.bieyun.pojo.dto.LoginDTO;
 import com.sun5hine.bieyun.pojo.entity.User;
+import com.sun5hine.bieyun.pojo.vo.LoginVO;
 import com.sun5hine.bieyun.service.MerchantLoginService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -16,12 +18,15 @@ public class MerchantLoginServiceImpl implements MerchantLoginService {
     private MerchantLoginMapper merchantLoginMapper;
 
     @Override
-    public String login() {
-        User user = merchantLoginMapper.login();
+    public LoginVO login(LoginDTO loginDTO) {
+        User user = merchantLoginMapper.login(loginDTO);
         if (user != null) {
+            LoginVO loginVO = new LoginVO();
+            loginVO.setUsername(user.getUsername());
             Map<String, Object> claims= Map.of("id",user.getId(),"phone",user.getPhone());
-            return JwtUtils.generateJwt(claims);
+            loginVO.setToken(JwtUtils.generateJwt(claims));
+            return loginVO;
         }
-        return "";
+        return null;
     }
 }

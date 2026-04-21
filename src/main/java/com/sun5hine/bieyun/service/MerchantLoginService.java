@@ -1,6 +1,9 @@
 package com.sun5hine.bieyun.service;
 
+import com.sun5hine.bieyun.pojo.dto.LoginDTO;
+import com.sun5hine.bieyun.pojo.vo.LoginVO;
+
 public interface MerchantLoginService {
 
-    String login();
+    LoginVO login(LoginDTO loginDTO);
 }
