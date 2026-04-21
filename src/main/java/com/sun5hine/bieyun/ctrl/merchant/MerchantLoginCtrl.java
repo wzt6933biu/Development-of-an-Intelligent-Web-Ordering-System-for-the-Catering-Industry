@@ -1,6 +1,7 @@
 package com.sun5hine.bieyun.ctrl.merchant;
 
 import com.sun5hine.bieyun.pojo.dto.LoginDTO;
+import com.sun5hine.bieyun.pojo.dto.RegisDTO;
 import com.sun5hine.bieyun.pojo.result.Result;
 import com.sun5hine.bieyun.pojo.vo.LoginVO;
 import com.sun5hine.bieyun.service.MerchantLoginService;
@@ -23,5 +24,11 @@ public class MerchantLoginCtrl {
             return Result.success(login);
         }
         return Result.error("用户名或密码错误");
+    }
+    @PostMapping("/register")
+    public Result register(@RequestBody RegisDTO regisDTO){
+        log.info("商户注册");
+        merchantLoginService.register(regisDTO);
+        return Result.success();
     }
 }
