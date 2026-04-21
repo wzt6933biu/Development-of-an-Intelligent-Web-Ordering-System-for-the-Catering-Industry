@@ -17,6 +17,7 @@ public class User {
     private String username;
     private String password;
     private String phone;
+    private Integer role;
     private Integer status;
     private LocalDateTime createTime;
 }

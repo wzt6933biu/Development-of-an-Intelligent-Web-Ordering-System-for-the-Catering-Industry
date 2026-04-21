@@ -6,6 +6,8 @@ import com.sun5hine.bieyun.pojo.result.Result;
 import com.sun5hine.bieyun.pojo.vo.LoginVO;
 import com.sun5hine.bieyun.service.MerchantLoginService;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -15,20 +17,37 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/merchant")
 @Slf4j
 public class MerchantLoginCtrl {
+
+    @Autowired
     private MerchantLoginService merchantLoginService;
+
     @PostMapping("/login")
-    public Result login(@RequestBody LoginDTO loginDTO){
+    public Result login(@RequestBody LoginDTO loginDTO) {
         log.info("商户登录");
-        LoginVO login = merchantLoginService.login(loginDTO);
-        if (login != null){
-            return Result.success(login);
+        try {
+            LoginVO login = merchantLoginService.login(loginDTO);
+            if (login != null) {
+                return Result.success(login);
+            }
+            return Result.error("用户名或密码错误");
+        } catch (Exception e) {
+            log.error("登录失败", e);
+            return Result.error("登录失败：" + e.getMessage());
         }
-        return Result.error("用户名或密码错误");
     }
+
     @PostMapping("/register")
-    public Result register(@RequestBody RegisDTO regisDTO){
+    public Result register(@RequestBody RegisDTO regisDTO) {
         log.info("商户注册");
-        merchantLoginService.register(regisDTO);
-        return Result.success();
+        try {
+            merchantLoginService.register(regisDTO);
+            return Result.success("注册成功");
+        } catch (DuplicateKeyException e) {
+            log.warn("注册失败 - 手机号已存在: {}", regisDTO.getPhone());
+            return Result.error("该手机号已注册");
+        } catch (Exception e) {
+            log.error("注册失败", e);
+            return Result.error("注册失败：" + e.getMessage());
+        }
     }
 }

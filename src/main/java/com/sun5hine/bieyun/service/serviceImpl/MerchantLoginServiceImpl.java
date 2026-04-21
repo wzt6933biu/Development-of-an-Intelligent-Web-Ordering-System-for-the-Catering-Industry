@@ -37,7 +37,7 @@ public class MerchantLoginServiceImpl implements MerchantLoginService {
     public void register(RegisDTO regisDTO) {
         User user = new User();
         BeanUtils.copyProperties(regisDTO,user);
-        user.setStatus(1);
+        user.setRole(1);
         user.setCreateTime(LocalDateTime.now());
         merchantLoginMapper.register(user);
     }

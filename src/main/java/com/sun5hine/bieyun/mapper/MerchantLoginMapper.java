@@ -12,6 +12,6 @@ public interface MerchantLoginMapper {
     @Select("select id,username,phone from user where phone=#{phone} and password=#{password}")
     User login(LoginDTO loginDTO);
 
-    @Insert("insert into user(username,phone,password,status,create_time) values(#{username},#{phone},#{password},#{status},#{createTime})")
+    @Insert("insert into user(username,phone,password,role,create_time) values(#{username},#{phone},#{password},#{role},#{createTime})")
     void register(User user);
 }

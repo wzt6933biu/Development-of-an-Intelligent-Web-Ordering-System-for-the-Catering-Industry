@@ -2,7 +2,7 @@ spring:
   application:
     name: bieyun
   datasource:
-    url: jdbc:mysql://localhost:3306/tilas
+    url: jdbc:mysql://localhost:3306/bieyun
     driver-class-name: com.mysql.cj.jdbc.Driver
     username: root
     password: asdqwezxc

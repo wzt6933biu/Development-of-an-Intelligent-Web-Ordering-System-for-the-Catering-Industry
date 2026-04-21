@@ -16,6 +16,6 @@ public class webCfg implements WebMvcConfigurer {
     public void addInterceptors(InterceptorRegistry registry){//添加拦截器
         registry.addInterceptor(tokenItct)
                 .addPathPatterns("/**")//设置拦截的路径
-                .excludePathPatterns("/login");//设置不拦截的路径
+                .excludePathPatterns("/merchant/login", "/merchant/register", "/admin/login", "/admin/register");//设置不拦截的路径
     }
 }
