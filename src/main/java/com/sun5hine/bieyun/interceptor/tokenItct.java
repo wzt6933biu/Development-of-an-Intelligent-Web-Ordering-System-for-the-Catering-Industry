@@ -27,7 +27,6 @@ public class tokenItct implements HandlerInterceptor {
             response.setStatus(401);//设置响应状态码401(未认证)
             return false;
         }
-        log.info("令牌正确,放行");
         return true;//放行
     }
 }
