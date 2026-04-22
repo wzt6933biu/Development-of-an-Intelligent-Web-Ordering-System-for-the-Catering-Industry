@@ -9,6 +9,7 @@ public class DishListVO {
     private Integer id;
     private String name;
     private Double price;
+    private Integer categoryId;
     private String categoryName;
     private String description;
     private Integer status;

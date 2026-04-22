@@ -12,5 +12,5 @@ public interface CategoryService {
 
     void update(Category category) throws Exception;
 
-    void delete(Integer id);
+    void delete(Integer id) throws Exception;
 }

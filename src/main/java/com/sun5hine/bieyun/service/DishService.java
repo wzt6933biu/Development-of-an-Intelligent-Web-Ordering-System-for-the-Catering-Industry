@@ -9,4 +9,8 @@ public interface DishService {
     PageResult<DishListVO> list(DishListDTO dishListDTO);
 
     void add(Dish dish) throws Exception;
+
+    void update(Dish dish);
+
+    void delete(Integer id);
 }

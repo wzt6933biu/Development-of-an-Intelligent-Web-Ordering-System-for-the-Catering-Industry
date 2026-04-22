@@ -33,4 +33,22 @@ public class DishCtrl {
             return Result.error(e.getMessage());
         }
     }
+    @PostMapping("/update")
+    public Result update(@RequestBody Dish dish) {
+        log.info("商户更新商品");
+        try {
+            dishService.update(dish);
+            return Result.success();
+        } catch (Exception e) {
+            log.error("更新商品失败", e);
+            return Result.error(e.getMessage());
+        }
+    }
+
+    @DeleteMapping("/delete")
+    public Result delete(@RequestParam Integer id) {
+        log.info("商户删除商品");
+        dishService.delete(id);
+        return Result.success();
+    }
 }

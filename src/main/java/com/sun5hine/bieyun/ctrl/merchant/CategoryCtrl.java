@@ -47,9 +47,16 @@ public class CategoryCtrl {
     }
 
     @DeleteMapping("/delete")
-    public Result delete(@RequestParam Integer id) {
+    public Result delete(@RequestParam Integer id) throws Exception {
         log.info("商户删除商品分类");
-        categoryService.delete(id);
-        return Result.success();
+        try {
+            categoryService.delete(id);
+            return Result.success();
+        }
+        catch (Exception e) {
+            log.error("删除分类失败", e);
+            return Result.error(e.getMessage());
+        }
+
     }
 }

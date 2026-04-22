@@ -36,4 +36,14 @@ public class DishServiceImpl implements DishService {
         dish.setCreateTime(LocalDateTime.now());
         dishMapper.add(dish);
     }
+
+    @Override
+    public void update(Dish dish) {
+        dishMapper.update(dish);
+    }
+
+    @Override
+    public void delete(Integer id) {
+        dishMapper.delete(id);
+    }
 }
