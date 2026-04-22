@@ -25,15 +25,25 @@ public class CategoryCtrl {
     @PostMapping("/add")
     public Result add(@RequestBody Category category) {
         log.info("商户添加商品分类");
-        categoryService.add(category);
-        return Result.success();
+        try {
+            categoryService.add(category);
+            return Result.success();
+        } catch (Exception e) {
+            log.error("添加分类失败", e);
+            return Result.error(e.getMessage());
+        }
     }
 
     @PostMapping("/update")
     public Result update(@RequestBody Category category) {
         log.info("商户更改商品分类");
-        categoryService.update(category);
-        return Result.success();
+        try {
+            categoryService.update(category);
+            return Result.success();
+        } catch (Exception e) {
+            log.error("更新分类失败", e);
+            return Result.error(e.getMessage());
+        }
     }
 
     @DeleteMapping("/delete")

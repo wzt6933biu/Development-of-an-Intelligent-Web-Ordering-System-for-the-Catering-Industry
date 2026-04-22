@@ -16,7 +16,8 @@ public class Dish {
     private String name;
     private Double price;
     private Integer categoryId;
+    private String description;
     private Integer status;
-    private String img;
+    private String image;
     private LocalDateTime createTime;
 }

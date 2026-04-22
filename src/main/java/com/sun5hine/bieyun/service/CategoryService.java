@@ -8,9 +8,9 @@ import java.util.List;
 public interface CategoryService {
     List<Category> list(CategoryListDTO categoryListDTO);
 
-    void add(Category category);
+    void add(Category category) throws Exception;
 
-    void update(Category category);
+    void update(Category category) throws Exception;
 
     void delete(Integer id);
 }

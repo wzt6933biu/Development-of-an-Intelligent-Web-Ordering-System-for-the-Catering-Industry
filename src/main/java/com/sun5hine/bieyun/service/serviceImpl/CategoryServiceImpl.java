@@ -20,12 +20,20 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     @Override
-    public void add(Category category) {
+    public void add(Category category) throws Exception {
+        Integer count = categoryMapper.countByName(category.getName());
+        if (count > 0) {
+            throw new Exception("分类名称已存在");
+        }
         categoryMapper.add(category);
     }
 
     @Override
-    public void update(Category category) {
+    public void update(Category category) throws Exception {
+        Integer count = categoryMapper.countByName(category.getName());
+        if (count > 0) {
+            throw new Exception("分类名称已存在");
+        }
         categoryMapper.update(category);
     }
 

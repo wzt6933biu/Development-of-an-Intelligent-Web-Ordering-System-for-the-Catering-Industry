@@ -5,6 +5,7 @@ import com.sun5hine.bieyun.pojo.entity.Category;
 import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Select;
 import org.apache.ibatis.annotations.Update;
 
 import java.util.List;
@@ -13,6 +14,9 @@ import java.util.List;
 public interface CategoryMapper {
 
     List<Category> list(CategoryListDTO categoryListDTO);
+
+    @Select("select count(*) from category where name = #{name}")
+    Integer countByName(String name);
 
     @Insert("insert into category(name) values(#{name})")
     void add(Category category);
