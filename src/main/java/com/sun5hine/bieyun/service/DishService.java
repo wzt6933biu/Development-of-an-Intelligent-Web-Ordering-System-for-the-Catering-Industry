@@ -1,12 +1,12 @@
 package com.sun5hine.bieyun.service;
 
-import com.sun5hine.bieyun.pojo.dto.DishListDTO;
+import com.sun5hine.bieyun.pojo.dto.ListDTO;
 import com.sun5hine.bieyun.pojo.entity.Dish;
 import com.sun5hine.bieyun.pojo.result.PageResult;
 import com.sun5hine.bieyun.pojo.vo.DishListVO;
 
 public interface DishService {
-    PageResult<DishListVO> list(DishListDTO dishListDTO);
+    PageResult<DishListVO> list(ListDTO listDTO);
 
     void add(Dish dish) throws Exception;
 

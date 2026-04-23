@@ -3,7 +3,7 @@ package com.sun5hine.bieyun.service.serviceImpl;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.sun5hine.bieyun.mapper.DishMapper;
-import com.sun5hine.bieyun.pojo.dto.DishListDTO;
+import com.sun5hine.bieyun.pojo.dto.ListDTO;
 import com.sun5hine.bieyun.pojo.entity.Dish;
 import com.sun5hine.bieyun.pojo.vo.DishListVO;
 import com.sun5hine.bieyun.pojo.result.PageResult;
@@ -21,9 +21,9 @@ public class DishServiceImpl implements DishService {
     private DishMapper dishMapper;
 
     @Override
-    public PageResult<DishListVO> list(DishListDTO dishListDTO) {
-        PageHelper.startPage(dishListDTO.getPage(), dishListDTO.getPageSize());
-        Page<DishListVO> page = (Page<DishListVO>) dishMapper.list(dishListDTO);
+    public PageResult<DishListVO> list(ListDTO listDTO) {
+        PageHelper.startPage(listDTO.getPage(), listDTO.getPageSize());
+        Page<DishListVO> page = (Page<DishListVO>) dishMapper.list(listDTO);
         return new PageResult<>(page.getTotal(), page.getResult());
     }
 

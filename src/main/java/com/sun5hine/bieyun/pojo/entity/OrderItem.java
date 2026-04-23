@@ -15,6 +15,7 @@ public class OrderItem {
     private Integer id;
     private Integer orderID;
     private Integer dishID;
+    private String name;
     private Integer count;
     private Double price;
     private LocalDateTime createTime;

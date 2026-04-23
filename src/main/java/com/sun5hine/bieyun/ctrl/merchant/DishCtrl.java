@@ -1,6 +1,6 @@
 package com.sun5hine.bieyun.ctrl.merchant;
 
-import com.sun5hine.bieyun.pojo.dto.DishListDTO;
+import com.sun5hine.bieyun.pojo.dto.ListDTO;
 import com.sun5hine.bieyun.pojo.entity.Dish;
 import com.sun5hine.bieyun.pojo.result.Result;
 import com.sun5hine.bieyun.service.DishService;
@@ -17,9 +17,9 @@ public class DishCtrl {
     private DishService dishService;
 
     @GetMapping("/list")
-    public Result list(DishListDTO dishListDTO) {
+    public Result list(ListDTO listDTO) {
         log.info("商户获取商品列表");
-        return Result.success(dishService.list(dishListDTO));
+        return Result.success(dishService.list(listDTO));
     }
 
     @PostMapping("/add")

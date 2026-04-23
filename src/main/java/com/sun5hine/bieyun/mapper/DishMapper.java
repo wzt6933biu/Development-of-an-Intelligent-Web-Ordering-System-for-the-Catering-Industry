@@ -1,7 +1,7 @@
 package com.sun5hine.bieyun.mapper;
 
 
-import com.sun5hine.bieyun.pojo.dto.DishListDTO;
+import com.sun5hine.bieyun.pojo.dto.ListDTO;
 import com.sun5hine.bieyun.pojo.entity.Dish;
 import com.sun5hine.bieyun.pojo.vo.DishListVO;
 import org.apache.ibatis.annotations.Insert;
@@ -14,7 +14,7 @@ import java.util.List;
 @Mapper
 public interface DishMapper {
 
-    List<DishListVO> list(DishListDTO dishListDTO);
+    List<DishListVO> list(ListDTO listDTO);
 
     @Select("select count(*) from dish where name = #{name}")
     Integer countByName(String name);
