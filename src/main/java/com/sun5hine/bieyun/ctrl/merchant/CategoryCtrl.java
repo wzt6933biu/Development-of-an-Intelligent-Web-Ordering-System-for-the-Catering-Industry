@@ -3,7 +3,7 @@ package com.sun5hine.bieyun.ctrl.merchant;
 import com.sun5hine.bieyun.pojo.dto.CategoryListDTO;
 import com.sun5hine.bieyun.pojo.entity.Category;
 import com.sun5hine.bieyun.pojo.result.Result;
-import com.sun5hine.bieyun.service.CategoryService;
+import com.sun5hine.bieyun.service.merchant.CategoryService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;

@@ -1,11 +1,11 @@
-package com.sun5hine.bieyun.service.serviceImpl;
+package com.sun5hine.bieyun.service.merchant.serviceImpl;
 
 import com.sun5hine.bieyun.mapper.MerchantLoginMapper;
 import com.sun5hine.bieyun.pojo.dto.LoginDTO;
 import com.sun5hine.bieyun.pojo.dto.RegisDTO;
 import com.sun5hine.bieyun.pojo.entity.User;
 import com.sun5hine.bieyun.pojo.vo.LoginVO;
-import com.sun5hine.bieyun.service.MerchantLoginService;
+import com.sun5hine.bieyun.service.merchant.MerchantLoginService;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -31,19 +31,26 @@ public class MerchantLoginServiceImpl implements MerchantLoginService {
             throw new RuntimeException("账号不存在");
         }
 
-        // 3. 校验账号状态 (假设 1 为正常状态)
-        if (merchant.getStatus() == 0) {
-            throw new RuntimeException("账号已被禁用，请联系管理员");
-        }
-
         // 4. 校验密码
         if (!loginDTO.getPassword().equals(merchant.getPassword())) {
             throw new RuntimeException("密码错误");
         }
 
+
+        // 3. 校验账号状态 (假设 1 为正常状态)
+        if (merchant.getStatus() == 0) {
+            throw new RuntimeException("账号已被禁用，请联系管理员");
+        }
+
+        if (merchant.getRole() != 1) {
+            throw new RuntimeException("权限错误");
+        }
+
+
         // 5. 生成 Token
         Map<String, Object> claims = new HashMap<>();
         claims.put("id", merchant.getId());
+        claims.put("phone", merchant.getPhone());
         claims.put("username", merchant.getUsername());
         String token = JwtUtils.generateJwt(claims);
 

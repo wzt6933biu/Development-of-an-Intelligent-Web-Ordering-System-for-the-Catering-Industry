@@ -4,7 +4,7 @@ import com.sun5hine.bieyun.pojo.dto.LoginDTO;
 import com.sun5hine.bieyun.pojo.dto.RegisDTO;
 import com.sun5hine.bieyun.pojo.result.Result;
 import com.sun5hine.bieyun.pojo.vo.LoginVO;
-import com.sun5hine.bieyun.service.MerchantLoginService;
+import com.sun5hine.bieyun.service.merchant.MerchantLoginService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DuplicateKeyException;

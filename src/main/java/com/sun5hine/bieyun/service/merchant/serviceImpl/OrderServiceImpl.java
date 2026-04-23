@@ -1,4 +1,4 @@
-package com.sun5hine.bieyun.service.serviceImpl;
+package com.sun5hine.bieyun.service.merchant.serviceImpl;
 
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
@@ -7,7 +7,7 @@ import com.sun5hine.bieyun.pojo.dto.ListDTO;
 import com.sun5hine.bieyun.pojo.entity.Order;
 import com.sun5hine.bieyun.pojo.vo.PageVO;
 import com.sun5hine.bieyun.pojo.vo.OrderListVO;
-import com.sun5hine.bieyun.service.OrderService;
+import com.sun5hine.bieyun.service.merchant.OrderService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

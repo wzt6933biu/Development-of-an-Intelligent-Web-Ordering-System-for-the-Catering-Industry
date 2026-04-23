@@ -1,10 +1,10 @@
-package com.sun5hine.bieyun.service.serviceImpl;
+package com.sun5hine.bieyun.service.merchant.serviceImpl;
 
 import com.sun5hine.bieyun.mapper.CategoryMapper;
 import com.sun5hine.bieyun.mapper.DishMapper;
 import com.sun5hine.bieyun.pojo.dto.CategoryListDTO;
 import com.sun5hine.bieyun.pojo.entity.Category;
-import com.sun5hine.bieyun.service.CategoryService;
+import com.sun5hine.bieyun.service.merchant.CategoryService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
