@@ -5,7 +5,7 @@ import com.github.pagehelper.PageHelper;
 import com.sun5hine.bieyun.mapper.OrderMapper;
 import com.sun5hine.bieyun.pojo.dto.ListDTO;
 import com.sun5hine.bieyun.pojo.entity.Order;
-import com.sun5hine.bieyun.pojo.result.PageResult;
+import com.sun5hine.bieyun.pojo.vo.PageVO;
 import com.sun5hine.bieyun.pojo.vo.OrderListVO;
 import com.sun5hine.bieyun.service.OrderService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,7 +23,7 @@ public class OrderServiceImpl implements OrderService {
     private OrderMapper orderMapper;
 
     @Override
-    public PageResult<OrderListVO> list(ListDTO listDTO) {
+    public PageVO<OrderListVO> list(ListDTO listDTO) {
         PageHelper.startPage(listDTO.getPage(), listDTO.getPageSize());
         List<OrderListVO> queryResult = orderMapper.list(listDTO);
         
@@ -45,7 +45,7 @@ public class OrderServiceImpl implements OrderService {
         List<OrderListVO> mergedList = new ArrayList<>(orderMap.values());
         long total = ((Page<?>) queryResult).getTotal();
         
-        return new PageResult<>(total, mergedList);
+        return new PageVO<>(total, mergedList);
     }
 
     @Override

@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import com.sun5hine.bieyun.utils.JwtUtils;
 
 import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.Map;
 
 @Service
@@ -22,15 +23,37 @@ public class MerchantLoginServiceImpl implements MerchantLoginService {
 
     @Override
     public LoginVO login(LoginDTO loginDTO) {
-        User user = merchantLoginMapper.login(loginDTO);
-        if (user != null) {
-            LoginVO loginVO = new LoginVO();
-            loginVO.setUsername(user.getUsername());
-            Map<String, Object> claims= Map.of("id",user.getId(),"phone",user.getPhone());
-            loginVO.setToken(JwtUtils.generateJwt(claims));
-            return loginVO;
+        // 1. 根据用户名查询商户
+        User merchant = merchantLoginMapper.login(loginDTO);
+
+        // 2. 校验用户是否存在
+        if (merchant == null) {
+            throw new RuntimeException("账号不存在");
         }
-        return null;
+
+        // 3. 校验账号状态 (假设 1 为正常状态)
+        if (merchant.getStatus() == 0) {
+            throw new RuntimeException("账号已被禁用，请联系管理员");
+        }
+
+        // 4. 校验密码
+        if (!loginDTO.getPassword().equals(merchant.getPassword())) {
+            throw new RuntimeException("密码错误");
+        }
+
+        // 5. 生成 Token
+        Map<String, Object> claims = new HashMap<>();
+        claims.put("id", merchant.getId());
+        claims.put("username", merchant.getUsername());
+        String token = JwtUtils.generateJwt(claims);
+
+        // 6. 封装返回结果
+        LoginVO loginVO = new LoginVO();
+        loginVO.setToken(token);
+        loginVO.setId(merchant.getId());
+        loginVO.setUsername(merchant.getUsername());
+
+        return loginVO;
     }
 
     @Override

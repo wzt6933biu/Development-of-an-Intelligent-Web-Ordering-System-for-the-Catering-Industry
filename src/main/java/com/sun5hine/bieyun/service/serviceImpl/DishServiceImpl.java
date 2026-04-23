@@ -6,7 +6,7 @@ import com.sun5hine.bieyun.mapper.DishMapper;
 import com.sun5hine.bieyun.pojo.dto.ListDTO;
 import com.sun5hine.bieyun.pojo.entity.Dish;
 import com.sun5hine.bieyun.pojo.vo.DishListVO;
-import com.sun5hine.bieyun.pojo.result.PageResult;
+import com.sun5hine.bieyun.pojo.vo.PageVO;
 import com.sun5hine.bieyun.service.DishService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -21,10 +21,10 @@ public class DishServiceImpl implements DishService {
     private DishMapper dishMapper;
 
     @Override
-    public PageResult<DishListVO> list(ListDTO listDTO) {
+    public PageVO<DishListVO> list(ListDTO listDTO) {
         PageHelper.startPage(listDTO.getPage(), listDTO.getPageSize());
         Page<DishListVO> page = (Page<DishListVO>) dishMapper.list(listDTO);
-        return new PageResult<>(page.getTotal(), page.getResult());
+        return new PageVO<>(page.getTotal(), page.getResult());
     }
 
     @Override

@@ -1,4 +1,4 @@
-package com.sun5hine.bieyun.pojo.result;
+package com.sun5hine.bieyun.pojo.vo;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -9,7 +9,7 @@ import java.util.List;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class PageResult<T> {
+public class PageVO<T> {
     private Long total;
     private List<T> rows;
 }

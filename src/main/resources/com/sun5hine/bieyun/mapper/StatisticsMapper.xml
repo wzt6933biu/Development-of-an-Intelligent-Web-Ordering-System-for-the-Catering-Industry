@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sun5hine.bieyun.mapper.StatisticsMapper">
+
+    <select id="list" resultType="com.sun5hine.bieyun.pojo.entity.Sales">
+        select d.id,
+               d.name,
+               c.name                              as category,
+               ifnull(sum(oi.count), 0)            as sales,
+               ifnull(sum(oi.price * oi.count), 0) as income
+        from dish d
+                 left join category c on d.category_id = c.id
+                 left join ordered_item oi on d.id = oi.dish_id
+        group by d.id, d.name, c.name
+        order by sales desc
+    </select>
+
+    <select id="statistics" resultType="com.sun5hine.bieyun.pojo.vo.StatisticsListVO">
+        select
+            count(case when date(create_time) = curdate() then 1 end) as `order`,
+            ifnull(sum(case when date(create_time) = curdate() then total end), 0) as `money`,
+            count(*) as `totalOrder`,
+            ifnull(sum(total), 0) as `totalMoney`
+        from ordered
+    </select>
+</mapper>
