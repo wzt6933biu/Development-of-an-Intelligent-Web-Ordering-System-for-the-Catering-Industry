@@ -4,6 +4,7 @@ import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.sun5hine.bieyun.mapper.OrderMapper;
 import com.sun5hine.bieyun.pojo.dto.ListDTO;
+import com.sun5hine.bieyun.pojo.entity.Order;
 import com.sun5hine.bieyun.pojo.result.PageResult;
 import com.sun5hine.bieyun.pojo.vo.OrderListVO;
 import com.sun5hine.bieyun.service.OrderService;
@@ -45,5 +46,10 @@ public class OrderServiceImpl implements OrderService {
         long total = ((Page<?>) queryResult).getTotal();
         
         return new PageResult<>(total, mergedList);
+    }
+
+    @Override
+    public void update(Order order) {
+        orderMapper.update(order);
     }
 }
