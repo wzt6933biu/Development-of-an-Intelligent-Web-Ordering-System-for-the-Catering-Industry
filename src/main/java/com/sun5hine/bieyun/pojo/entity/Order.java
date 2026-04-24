@@ -13,6 +13,7 @@ public class Order {
     private static final long serialVersionUID = 1L;
 
     private Integer id;
+    private Integer merchantId;
     private Integer userID;
     private Double total;
     private Integer seatNumber;

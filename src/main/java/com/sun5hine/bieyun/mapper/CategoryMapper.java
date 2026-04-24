@@ -18,7 +18,7 @@ public interface CategoryMapper {
     @Select("select count(*) from category where name = #{name}")
     Integer countByName(String name);
 
-    @Insert("insert into category(name) values(#{name})")
+    @Insert("insert into category(merchant_id, name) values(#{merchantId},#{name})")
     void add(Category category);
 
     @Update("update category set name=#{name} where id=#{id}")
@@ -26,4 +26,7 @@ public interface CategoryMapper {
 
     @Delete("delete from category where id=#{id}")
     void delete(Integer id);
+
+    @Select("select count(*) from dish where category_id = #{categoryId}")
+    Integer countByCategoryId(Integer categoryId);
 }

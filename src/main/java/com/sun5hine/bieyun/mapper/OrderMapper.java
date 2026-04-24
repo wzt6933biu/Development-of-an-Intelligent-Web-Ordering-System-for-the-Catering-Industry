@@ -3,8 +3,6 @@ package com.sun5hine.bieyun.mapper;
 import com.sun5hine.bieyun.pojo.dto.ListDTO;
 import com.sun5hine.bieyun.pojo.entity.Order;
 import com.sun5hine.bieyun.pojo.vo.OrderListVO;
-import lombok.Data;
-import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Update;
 

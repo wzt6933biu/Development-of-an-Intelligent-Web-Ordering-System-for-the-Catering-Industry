@@ -5,7 +5,7 @@
 <mapper namespace="com.sun5hine.bieyun.mapper.CategoryMapper">
 
     <select id="list" resultType="com.sun5hine.bieyun.pojo.entity.Category">
-        select * from category
+        select * from category where merchant_id = #{merchantId}
         <if test="sortField != null and sortField != ''">
             order by ${sortField} ${sortOrder}
         </if>

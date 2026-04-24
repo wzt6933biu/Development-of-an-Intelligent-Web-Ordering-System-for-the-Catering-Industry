@@ -13,16 +13,17 @@
         from dish d
                  left join category c on d.category_id = c.id
                  left join ordered_item oi on d.id = oi.dish_id
+        where d.merchant_id=#{merchantId}
         group by d.id, d.name, c.name
         order by sales desc
     </select>
 
     <select id="statistics" resultType="com.sun5hine.bieyun.pojo.vo.StatisticsListVO">
-        select
-            count(case when date(create_time) = curdate() then 1 end) as `order`,
-            ifnull(sum(case when date(create_time) = curdate() then total end), 0) as `money`,
-            count(*) as `totalOrder`,
-            ifnull(sum(total), 0) as `totalMoney`
+        select count(case when date(create_time) = curdate() then 1 end)              as `order`,
+               ifnull(sum(case when date(create_time) = curdate() then total end), 0) as `money`,
+               count(*)                                                               as `totalOrder`,
+               ifnull(sum(total), 0)                                                  as `totalMoney`
         from ordered
+        where merchant_id = #{merchantId}
     </select>
 </mapper>

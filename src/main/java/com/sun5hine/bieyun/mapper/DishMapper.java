@@ -19,7 +19,7 @@ public interface DishMapper {
     @Select("select count(*) from dish where name = #{name}")
     Integer countByName(String name);
 
-    @Insert("insert into dish(name,price,category_id,description,status,image,create_time) values(#{name},#{price},#{categoryId},#{description},#{status},#{image},#{createTime})")
+    @Insert("insert into dish(merchant_id,name,price,category_id,description,status,image,create_time) values(#{merchantId},#{name},#{price},#{categoryId},#{description},#{status},#{image},#{createTime})")
     void add(Dish dish);
 
     @Update("update dish set name = #{name},price = #{price},category_id = #{categoryId},description = #{description},status = #{status},image = #{image} where id = #{id}")
@@ -27,7 +27,4 @@ public interface DishMapper {
 
     @Update("delete from dish where id = #{id}")
     void delete(Integer id);
-
-    @Select("select count(*) from dish where category_id = #{categoryId}")
-    Integer countByCategoryId(Integer categoryId);
 }

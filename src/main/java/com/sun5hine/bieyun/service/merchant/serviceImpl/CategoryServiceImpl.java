@@ -14,9 +14,7 @@ import java.util.List;
 public class CategoryServiceImpl implements CategoryService {
     @Autowired
     private CategoryMapper categoryMapper;
-    
-    @Autowired
-    private DishMapper dishMapper;
+
 
     @Override
     public List<Category> list(CategoryListDTO categoryListDTO) {
@@ -43,7 +41,7 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     public void delete(Integer id) throws Exception {
-        Integer count = dishMapper.countByCategoryId(id);
+        Integer count = categoryMapper.countByCategoryId(id);
         if (count > 0) {
             throw new Exception("该分类下存在菜品，无法删除");
         }

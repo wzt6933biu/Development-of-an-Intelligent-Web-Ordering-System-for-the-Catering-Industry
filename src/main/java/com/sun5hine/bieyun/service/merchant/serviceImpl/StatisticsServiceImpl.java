@@ -21,7 +21,7 @@ public class StatisticsServiceImpl implements StatisticsService{
     @Override
     public StatisticsListVO StatisticsList(ListDTO listDTO) {
         // 1. 获取概览数据
-        StatisticsListVO vo = statisticsMapper.statistics();
+        StatisticsListVO vo = statisticsMapper.statistics(listDTO);
         
         // 防止数据库为空时返回 null 导致报错
         if (vo == null) {
@@ -34,7 +34,7 @@ public class StatisticsServiceImpl implements StatisticsService{
 
         // 2. 获取分页列表
         PageHelper.startPage(listDTO.getPage(), listDTO.getPageSize());
-        List<Sales> salesList = statisticsMapper.list();
+        List<Sales> salesList = statisticsMapper.list(listDTO);
         Page<Sales> page = (Page<Sales>) salesList;
 
         vo.setRows(page.getResult());

@@ -25,19 +25,20 @@
 
     <select id="list" resultMap="OrderListVOMap">
         select ordered.*,
-               user.username as userName,
-               ordered_item.id as item_id,
-               ordered_item.order_id,
-               ordered_item.dish_id,
-               dish.name as dish_name,
-               ordered_item.count,
-               ordered_item.price as item_price,
-               ordered_item.create_time as item_create_time
+        user.username as userName,
+        ordered_item.id as item_id,
+        ordered_item.order_id,
+        ordered_item.dish_id,
+        dish.name as dish_name,
+        ordered_item.count,
+        ordered_item.price as item_price,
+        ordered_item.create_time as item_create_time
         from ordered
         left join user on ordered.user_id = user.id
         left join ordered_item on ordered.id = ordered_item.order_id
         left join dish on ordered_item.dish_id = dish.id
         <where>
+            ordered.merchant_id = #{merchantId}
             <if test="key != null and key != ''">
                 and (ordered.id like concat('%', #{key}, '%') or user.username like concat('%', #{key}, '%'))
             </if>

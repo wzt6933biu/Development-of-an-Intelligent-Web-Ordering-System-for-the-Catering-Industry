@@ -4,6 +4,7 @@ import com.sun5hine.bieyun.pojo.dto.CategoryListDTO;
 import com.sun5hine.bieyun.pojo.entity.Category;
 import com.sun5hine.bieyun.pojo.result.Result;
 import com.sun5hine.bieyun.service.merchant.CategoryService;
+import com.sun5hine.bieyun.utils.CurrentHolder;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -19,6 +20,8 @@ public class CategoryCtrl {
     @GetMapping("/list")
     public Result list(CategoryListDTO categoryListDTO) {
         log.info("商户获取商品分类列表");
+        System.out.println(CurrentHolder.getCurrentId());
+        categoryListDTO.setMerchantId(CurrentHolder.getCurrentId());
         return Result.success(categoryService.list(categoryListDTO));
     }
 
@@ -26,6 +29,7 @@ public class CategoryCtrl {
     public Result add(@RequestBody Category category) {
         log.info("商户添加商品分类");
         try {
+            category.setMerchantId(CurrentHolder.getCurrentId());
             categoryService.add(category);
             return Result.success();
         } catch (Exception e) {

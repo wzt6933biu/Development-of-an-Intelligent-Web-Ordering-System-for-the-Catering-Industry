@@ -4,6 +4,7 @@ import com.sun5hine.bieyun.pojo.dto.ListDTO;
 import com.sun5hine.bieyun.pojo.entity.Order;
 import com.sun5hine.bieyun.pojo.result.Result;
 import com.sun5hine.bieyun.service.merchant.OrderService;
+import com.sun5hine.bieyun.utils.CurrentHolder;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -19,6 +20,7 @@ public class OrderCtrl {
     @GetMapping("/list")
     public Result list(ListDTO listDTO){
         log.info("商户获取订单列表");
+        listDTO.setMerchantId(CurrentHolder.getCurrentId());
         return Result.success(orderService.list(listDTO));
     }
 
