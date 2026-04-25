@@ -19,8 +19,8 @@ public class tokenFilter implements Filter {
         HttpServletRequest request = (HttpServletRequest) servletRequest;
         HttpServletResponse response = (HttpServletResponse) servletResponse;
         String requestURI = request.getRequestURI();//获取请求路径
-        if (requestURI.contains("/login")){//登录请求不拦截
-            log.info("登录请求,放行");
+        if (requestURI.contains("/login") || requestURI.contains("/register")){//登录请求不拦截
+            log.info("登录或注册请求,放行");
             filterChain.doFilter(request,response);//放行
             return;
         }

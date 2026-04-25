@@ -11,6 +11,7 @@
         <result property="seatNumber" column="seat_number"/>
         <result property="total" column="total"/>
         <result property="status" column="status"/>
+        <result property="comment" column="comment"/>
         <result property="createTime" column="create_time"/>
         <collection property="items" ofType="com.sun5hine.bieyun.pojo.entity.OrderItem">
             <id property="id" column="item_id"/>

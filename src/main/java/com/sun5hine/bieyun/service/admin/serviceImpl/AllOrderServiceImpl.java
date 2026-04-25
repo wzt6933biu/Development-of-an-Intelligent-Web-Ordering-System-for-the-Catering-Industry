@@ -12,6 +12,7 @@ import com.sun5hine.bieyun.service.admin.AllOrderService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -50,6 +51,7 @@ public class AllOrderServiceImpl implements AllOrderService {
 
     @Override
     public void update(Order order) {
+        order.setUpdateTime(LocalDateTime.now());
         allOrderMapper.update(order);
     }
 }

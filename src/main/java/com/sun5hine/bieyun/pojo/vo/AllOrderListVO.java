@@ -15,6 +15,7 @@ public class AllOrderListVO {
     private String merchantName;
     private Double money;
     private Integer status;
+    private String comment;
     private LocalDateTime createTime;
     private List<OrderItem> items;
 }

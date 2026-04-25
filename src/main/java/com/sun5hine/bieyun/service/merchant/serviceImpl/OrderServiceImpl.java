@@ -11,6 +11,7 @@ import com.sun5hine.bieyun.service.merchant.OrderService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -50,6 +51,7 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public void update(Order order) {
+        order.setUpdateTime(LocalDateTime.now());
         orderMapper.update(order);
     }
 }

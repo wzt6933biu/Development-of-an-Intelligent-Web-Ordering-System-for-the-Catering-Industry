@@ -9,11 +9,13 @@ import java.util.List;
 @Data
 public class OrderListVO {
     private Integer id;
+    private Integer merchantId;
     private Integer userID;
     private String userName;
     private Integer seatNumber;
     private Double total;
     private Integer status;
+    private String comment;
     private LocalDateTime createTime;
     private List<OrderItem> items;
 }

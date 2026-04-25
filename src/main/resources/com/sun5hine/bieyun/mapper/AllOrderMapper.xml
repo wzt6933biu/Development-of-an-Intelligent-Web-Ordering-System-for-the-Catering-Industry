@@ -8,8 +8,11 @@
         <id property="id" column="id"/>
         <result property="userID" column="user_id"/>
         <result property="userName" column="userName"/>
+        <result property="merchantID" column="merchant_id"/>
+        <result property="merchantName" column="merchantName"/>
         <result property="money" column="total"/>
         <result property="status" column="status"/>
+        <result property="comment" column="comment"/>
         <result property="createTime" column="create_time"/>
         <collection property="items" ofType="com.sun5hine.bieyun.pojo.entity.OrderItem">
             <id property="id" column="item_id"/>
@@ -25,6 +28,7 @@
     <select id="list" resultMap="OrderListVOMap">
         select ordered.*,
                user.username as userName,
+               merchant.username as merchantName,
                ordered_item.id as item_id,
                ordered_item.order_id,
                ordered_item.dish_id,
@@ -34,6 +38,7 @@
                ordered_item.create_time as item_create_time
         from ordered
         left join user on ordered.user_id = user.id
+        left join user as merchant on ordered.merchant_id = merchant.id
         left join ordered_item on ordered.id = ordered_item.order_id
         left join dish on ordered_item.dish_id = dish.id
         <where>
