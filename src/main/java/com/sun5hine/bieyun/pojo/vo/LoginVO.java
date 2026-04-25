@@ -6,5 +6,6 @@ import lombok.Data;
 public class LoginVO {
     private Integer id;
     private String username;
+    private String avatar;
     private String token;
 }

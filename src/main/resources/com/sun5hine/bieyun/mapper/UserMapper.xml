@@ -5,7 +5,12 @@
 <mapper namespace="com.sun5hine.bieyun.mapper.UserMapper">
 
     <select id="list" resultType="com.sun5hine.bieyun.pojo.entity.User">
-        select id,username,phone,status from user where role = 2
+        select id,username,avatar,phone,status from user where role = 2
+        <where>
+            <if test="key != null and key != ''">
+                and username like concat('%',#{key},'%') or phone like concat('%',#{key},'%')
+            </if>
+        </where>
         <if test="sortField != null and sortField != ''">
             order by ${sortField} ${sortOrder}
         </if>

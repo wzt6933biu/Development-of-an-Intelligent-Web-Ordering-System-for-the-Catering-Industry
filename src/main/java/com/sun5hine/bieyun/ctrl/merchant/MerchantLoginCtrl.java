@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Map;
+
 @RestController
 @RequestMapping("/merchant")
 @Slf4j
@@ -48,6 +50,19 @@ public class MerchantLoginCtrl {
         } catch (Exception e) {
             log.error("注册失败", e);
             return Result.error("注册失败：" + e.getMessage());
+        }
+    }
+
+    @PostMapping("/update")
+    public Result update(@RequestBody Map<String, String> params) {
+        log.info("商户修改信息");
+        try {
+            String avatar = params.get("avatar");
+            merchantLoginService.update(avatar);
+            return Result.success("修改成功");
+        } catch (Exception e) {
+            log.error("修改失败", e);
+            return Result.error("修改失败：" + e.getMessage());
         }
     }
 }

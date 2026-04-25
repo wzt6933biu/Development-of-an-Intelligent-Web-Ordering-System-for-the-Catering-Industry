@@ -14,6 +14,7 @@ public class User {
     private static final long serialVersionUID = 1L;
 
     private Integer id;
+    private String avatar;
     private String username;
     private String password;
     private String phone;

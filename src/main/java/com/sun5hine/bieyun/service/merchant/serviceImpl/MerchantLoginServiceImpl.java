@@ -6,6 +6,7 @@ import com.sun5hine.bieyun.pojo.dto.RegisDTO;
 import com.sun5hine.bieyun.pojo.entity.User;
 import com.sun5hine.bieyun.pojo.vo.LoginVO;
 import com.sun5hine.bieyun.service.merchant.MerchantLoginService;
+import com.sun5hine.bieyun.utils.CurrentHolder;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -58,6 +59,7 @@ public class MerchantLoginServiceImpl implements MerchantLoginService {
         LoginVO loginVO = new LoginVO();
         loginVO.setToken(token);
         loginVO.setId(merchant.getId());
+        loginVO.setAvatar(merchant.getAvatar());
         loginVO.setUsername(merchant.getUsername());
 
         return loginVO;
@@ -70,5 +72,10 @@ public class MerchantLoginServiceImpl implements MerchantLoginService {
         user.setRole(1);
         user.setCreateTime(LocalDateTime.now());
         merchantLoginMapper.register(user);
+    }
+
+    @Override
+    public void update(String avatar) {
+        merchantLoginMapper.update(avatar, CurrentHolder.getCurrentId());
     }
 }

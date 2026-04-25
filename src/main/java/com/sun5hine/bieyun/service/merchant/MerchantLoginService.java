@@ -9,4 +9,6 @@ public interface MerchantLoginService {
     LoginVO login(LoginDTO loginDTO);
 
     void register(RegisDTO regisDTO);
+
+    void update(String avatar);
 }
