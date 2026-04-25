@@ -10,7 +10,7 @@ import java.util.Map;
 public class JwtUtils {
 
     private static String signKey = "SVRIRUlNQQ==";
-    private static Long expire = 43200000L;
+    private static Long expire = 86400000L;
 
     /**
      * 生成JWT令牌

@@ -39,7 +39,7 @@ public class MerchantLoginServiceImpl implements MerchantLoginService {
 
         // 3. 校验账号状态 (假设 1 为正常状态)
         if (merchant.getStatus() == 0) {
-            throw new RuntimeException("账号已被禁用，请联系管理员");
+            throw new RuntimeException("商店不允许开店，请联系管理员");
         }
 
         if (merchant.getRole() != 1) {
