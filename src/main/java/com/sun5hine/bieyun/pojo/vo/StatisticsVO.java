@@ -6,7 +6,7 @@ import lombok.Data;
 import java.util.List;
 
 @Data
-public class StatisticsListVO {
+public class StatisticsVO {
     private Integer order;
     private Double money;
     private Integer totalOrder;

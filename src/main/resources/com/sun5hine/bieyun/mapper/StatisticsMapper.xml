@@ -18,7 +18,7 @@
         order by sales desc
     </select>
 
-    <select id="statistics" resultType="com.sun5hine.bieyun.pojo.vo.StatisticsListVO">
+    <select id="statistics" resultType="com.sun5hine.bieyun.pojo.vo.StatisticsVO">
         select count(case when date(create_time) = curdate() then 1 end)              as `order`,
                ifnull(sum(case when date(create_time) = curdate() then total end), 0) as `money`,
                count(*)                                                               as `totalOrder`,
