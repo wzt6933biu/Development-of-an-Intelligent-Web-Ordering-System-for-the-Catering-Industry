@@ -10,8 +10,11 @@ mybatis:
   configuration:
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
     map-underscore-to-camel-case: true
-aliyun :
+aliyun:
   oss:
     endpoint: https://oss-cn-hangzhou.aliyuncs.com
     bucketName: sun5hine-javaweb
     region: cn-hangzhou
+wechat:
+  app-id: wxab598c2bcdb6caf7
+  app-secret: 994787cc1721a548bfb92da4ffb1e018
