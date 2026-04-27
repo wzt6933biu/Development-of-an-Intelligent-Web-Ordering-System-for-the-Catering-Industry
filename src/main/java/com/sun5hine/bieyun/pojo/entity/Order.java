@@ -14,7 +14,7 @@ public class Order {
 
     private Integer id;
     private Integer merchantId;
-    private Integer userID;
+    private Integer wxuserID;
     private Double total;
     private Integer seatNumber;
     private Integer status;

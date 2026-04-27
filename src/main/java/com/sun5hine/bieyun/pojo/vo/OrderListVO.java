@@ -10,7 +10,7 @@ import java.util.List;
 public class OrderListVO {
     private Integer id;
     private Integer merchantId;
-    private Integer userID;
+    private Integer wxuserID;
     private String userName;
     private Integer seatNumber;
     private Double total;

@@ -24,4 +24,11 @@ public class Common {
         String url =aliyunOSSOperator.upload(file.getBytes(), file.getOriginalFilename());
         return Result.success(url);
     }
+
+    @PostMapping("/wxuser/upload")
+    public Result wxupload(MultipartFile file) throws Exception {
+        log.info("上传微信头像");
+        String url =aliyunOSSOperator.upload(file.getBytes(), file.getOriginalFilename());
+        return Result.success(url);
+    }
 }

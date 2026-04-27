@@ -13,7 +13,7 @@ public class Cart {
     private static final long serialVersionUID = 1L;
 
     private Integer id;
-    private Integer userId;
+    private Integer wxuserId;
     private Integer dishId;
     private Integer count;
     private Double price;

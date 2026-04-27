@@ -6,7 +6,7 @@
 
     <resultMap id="OrderListVOMap" type="com.sun5hine.bieyun.pojo.vo.AllOrderListVO">
         <id property="id" column="id"/>
-        <result property="userID" column="user_id"/>
+        <result property="userID" column="wxuser_id"/>
         <result property="userName" column="userName"/>
         <result property="merchantID" column="merchant_id"/>
         <result property="merchantName" column="merchantName"/>
@@ -27,7 +27,7 @@
 
     <select id="list" resultMap="OrderListVOMap">
         select ordered.*,
-               user.username as userName,
+               wxu.username as userName,
                merchant.username as merchantName,
                ordered_item.id as item_id,
                ordered_item.order_id,
@@ -37,13 +37,13 @@
                ordered_item.price as item_price,
                ordered_item.create_time as item_create_time
         from ordered
-        left join user on ordered.user_id = user.id
+        left join wxuser wxu on ordered.wxuser_id = wxu.id
         left join user as merchant on ordered.merchant_id = merchant.id
         left join ordered_item on ordered.id = ordered_item.order_id
         left join dish on ordered_item.dish_id = dish.id
         <where>
             <if test="key != null and key != ''">
-                and (ordered.id like concat('%', #{key}, '%') or user.username like concat('%', #{key}, '%'))
+                and (ordered.id like concat('%', #{key}, '%') or wxu.username like concat('%', #{key}, '%'))
             </if>
         </where>
         <if test="sortField != null and sortField != ''">

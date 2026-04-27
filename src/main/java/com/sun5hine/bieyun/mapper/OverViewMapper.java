@@ -12,7 +12,7 @@ public interface OverViewMapper {
     @Select("select count(*) from user where role = 1")
     Integer getMerchantNumber();
 
-    @Select("select count(*) from user where role = 2")
+    @Select("select count(*) from wxuser")
     Integer getUserNumber();
 
     @Select("select count(*) from ordered")

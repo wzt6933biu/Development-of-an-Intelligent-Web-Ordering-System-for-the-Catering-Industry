@@ -10,7 +10,7 @@ import org.apache.ibatis.annotations.Update;
 @Mapper
 public interface MerchantLoginMapper {
 
-    @Select("select * from user where phone=#{phone}")
+    @Select("select * from user where phone=#{phone} and role=1")
     User login(LoginDTO loginDTO);
 
     @Insert("insert into user(username,phone,password,role,create_time) values(#{username},#{phone},#{password},#{role},#{createTime})")

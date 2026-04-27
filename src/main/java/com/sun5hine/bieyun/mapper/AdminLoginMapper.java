@@ -9,7 +9,7 @@ import org.apache.ibatis.annotations.Select;
 @Mapper
 public interface AdminLoginMapper {
 
-    @Select("select * from user where phone=#{phone}")
+    @Select("select * from user where phone=#{phone} and role=0")
     User login(LoginDTO loginDTO);
 
     @Insert("insert into user(username,phone,password,role,create_time) values(#{username},#{phone},#{password},#{role},#{createTime})")

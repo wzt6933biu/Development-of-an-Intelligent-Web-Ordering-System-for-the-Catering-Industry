@@ -47,7 +47,6 @@ public class MerchantLoginServiceImpl implements MerchantLoginService {
             throw new RuntimeException("权限错误");
         }
 
-
         // 5. 生成 Token
         Map<String, Object> claims = new HashMap<>();
         claims.put("id", merchant.getId());
