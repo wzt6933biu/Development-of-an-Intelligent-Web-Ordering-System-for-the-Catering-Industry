@@ -17,6 +17,7 @@ public class Order {
     private Integer wxuserID;
     private Double total;
     private Integer seatNumber;
+    private String comment;
     private Integer status;
     private LocalDateTime createTime;
     private LocalDateTime updateTime;

@@ -16,8 +16,8 @@
         <result property="createTime" column="create_time"/>
         <collection property="items" ofType="com.sun5hine.bieyun.pojo.entity.OrderItem">
             <id property="id" column="item_id"/>
-            <result property="orderID" column="order_id"/>
-            <result property="dishID" column="dish_id"/>
+            <result property="orderId" column="order_id"/>
+            <result property="dishId" column="dish_id"/>
             <result property="name" column="dish_name"/>
             <result property="count" column="count"/>
             <result property="price" column="item_price"/>

@@ -13,8 +13,8 @@ public class OrderItem {
     private static final long serialVersionUID = 1L;
 
     private Integer id;
-    private Integer orderID;
-    private Integer dishID;
+    private Integer orderId;
+    private Integer dishId;
     private String name;
     private Integer count;
     private Double price;

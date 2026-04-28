@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sun5hine.bieyun.mapper.WxOrderMapper">
+
+    <insert id="insertOrder" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO ordered (merchant_id, wxuser_id, total, seat_number, comment, status, create_time, update_time)
+        VALUES (#{merchantId}, #{wxuserID}, #{total}, #{seatNumber}, #{comment}, #{status}, NOW(), NOW())
+    </insert>
+
+    <insert id="insertOrderItems">
+        INSERT INTO ordered_item (order_id, dish_id, count, price, create_time)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.orderID}, #{item.dishID}, #{item.count}, #{item.price}, NOW())
+        </foreach>
+    </insert>
+
+    <select id="selectOrderList" resultType="com.sun5hine.bieyun.pojo.vo.WxOrderListVO">
+        SELECT
+            o.id,
+            u.username AS merchantName,
+            o.total,
+            o.status,
+            o.create_time AS createTime
+        FROM ordered o
+        LEFT JOIN user u ON o.merchant_id = u.id
+        WHERE o.wxuser_id = #{wxuserId}
+        <if test="merchantId != null">
+            AND o.merchant_id = #{merchantId}
+        </if>
+        ORDER BY o.create_time DESC
+    </select>
+
+    <select id="selectOrderItemsByOrderId" resultType="com.sun5hine.bieyun.pojo.entity.OrderItem">
+        SELECT
+            oi.id,
+            oi.order_id AS orderID,
+            oi.dish_id AS dishID,
+            d.name AS name,
+            oi.count,
+            oi.price,
+            oi.create_time AS createTime
+        FROM ordered_item oi
+        LEFT JOIN dish d ON oi.dish_id = d.id
+        WHERE oi.order_id = #{orderId}
+    </select>
+</mapper>
