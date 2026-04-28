@@ -7,6 +7,7 @@ import com.sun5hine.bieyun.pojo.dto.WxLoginDTO;
 import com.sun5hine.bieyun.pojo.entity.Wxuser;
 import com.sun5hine.bieyun.pojo.vo.WxLoginVO;
 import com.sun5hine.bieyun.service.wxuser.WxLoginService;
+import com.sun5hine.bieyun.utils.CurrentHolder;
 import com.sun5hine.bieyun.utils.JwtUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -67,7 +68,11 @@ public class WxLoginServiceImpl implements WxLoginService {
     @Override
     public Wxuser info() {
         log.info("获取用户信息");
-        return wxLoginMapper.info();
+        Integer userId = CurrentHolder.getCurrentId();
+        if (userId == null) {
+            throw new RuntimeException("未登录或登录已过期");
+        }
+        return wxLoginMapper.info(userId);
     }
 
     private WxLoginVO buildLoginResult(Wxuser user) {

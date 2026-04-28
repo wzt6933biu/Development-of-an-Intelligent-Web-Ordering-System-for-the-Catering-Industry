@@ -17,5 +17,4 @@ public class Cart {
     private Integer dishId;
     private Integer count;
     private Double price;
-    private LocalDateTime createTime;
 }

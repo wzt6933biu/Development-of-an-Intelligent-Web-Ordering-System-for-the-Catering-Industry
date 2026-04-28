@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sun5hine.bieyun.mapper.CartMapper">
+
+    <select id="list" resultType="com.sun5hine.bieyun.pojo.vo.CartListVO">
+        SELECT
+            cart.id,
+            cart.dish_id AS dishId,
+            dish.name AS dishName,
+            cart.count,
+            dish.price,
+            dish.image
+        FROM cart
+                 LEFT JOIN dish ON cart.dish_id = dish.id
+        WHERE cart.wxuser_id = #{wxuserId}
+    </select>
+    
+    <insert id="add">
+        INSERT INTO cart (wxuser_id, dish_id, count, price)
+        VALUES (#{wxuserId}, #{dishId}, #{count}, (SELECT price FROM dish WHERE id = #{dishId}) * #{count})
+        ON DUPLICATE KEY UPDATE
+            count = count + #{count},
+            price = price + (SELECT price FROM dish WHERE id = #{dishId}) * #{count}
+    </insert>
+
+    <update id="update">
+        UPDATE cart
+        SET count = #{count},
+            price = (SELECT price FROM dish WHERE id = dish_id) * #{count}
+        WHERE id = #{id}
+    </update>
+</mapper>

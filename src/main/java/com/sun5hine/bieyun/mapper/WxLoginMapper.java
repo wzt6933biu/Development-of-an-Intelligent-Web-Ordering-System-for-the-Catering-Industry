@@ -1,6 +1,5 @@
 package com.sun5hine.bieyun.mapper;
 
-import com.sun5hine.bieyun.pojo.dto.WxLoginDTO;
 import com.sun5hine.bieyun.pojo.entity.Wxuser;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
@@ -16,5 +15,5 @@ public interface WxLoginMapper {
     void register(Wxuser wxuser);
 
     @Select("select * from wxuser where id = #{id}")
-    Wxuser info();
+    Wxuser info(Integer id);
 }
