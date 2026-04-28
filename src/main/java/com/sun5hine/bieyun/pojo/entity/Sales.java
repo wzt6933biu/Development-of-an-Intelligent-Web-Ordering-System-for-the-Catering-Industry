@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Sales {
+    private static final long serialVersionUID = 1L;
     private Integer id;
     private String name;
     private String category;
