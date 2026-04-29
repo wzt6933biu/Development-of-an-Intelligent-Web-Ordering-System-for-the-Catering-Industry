@@ -9,4 +9,6 @@ public interface WxOrderService {
     void create(WxOrderDTO wxOrderDTO);
 
     List<WxOrderListVO> list(Long merchantId);
+
+    void cancel(Integer orderId);
 }

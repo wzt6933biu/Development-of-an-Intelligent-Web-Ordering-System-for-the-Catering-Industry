@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/wxuser/order")
@@ -34,5 +35,21 @@ public class WxOrderCtrl {
         log.info("获取订单列表, merchantId: {}", merchantId);
         List<WxOrderListVO> orders = wxOrderService.list(merchantId);
         return Result.success(orders);
+    }
+
+    @PostMapping("/cancel")
+    public Result cancel(@RequestBody Map<String, Integer> params) {
+        log.info("取消订单");
+        try {
+            Integer orderId = params.get("id");
+            if (orderId == null) {
+                return Result.error("订单ID不能为空");
+            }
+            wxOrderService.cancel(orderId);
+            return Result.success();
+        } catch (Exception e) {
+            log.error("取消订单失败", e);
+            return Result.error(e.getMessage());
+        }
     }
 }

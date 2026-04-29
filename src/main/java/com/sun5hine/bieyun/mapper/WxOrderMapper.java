@@ -17,5 +17,9 @@ public interface WxOrderMapper {
     List<WxOrderListVO> selectOrderList(@Param("wxuserId") Integer wxuserId, @Param("merchantId") Long merchantId);
 
     List<OrderItem> selectOrderItemsByOrderId(Integer orderId);
+
+    Order selectOrderById(Integer orderId);
+
+    void updateOrderStatus(@Param("orderId") Integer orderId, @Param("status") Integer status);
 }
 

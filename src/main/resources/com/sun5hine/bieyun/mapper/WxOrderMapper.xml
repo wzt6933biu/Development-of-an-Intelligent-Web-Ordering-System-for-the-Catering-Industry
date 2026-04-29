@@ -47,4 +47,26 @@
         ORDER BY o.create_time DESC
     </select>
 
+    <select id="selectOrderById" resultType="com.sun5hine.bieyun.pojo.entity.Order">
+        SELECT
+            id,
+            merchant_id AS merchantId,
+            wxuser_id AS wxuserID,
+            total,
+            seat_number AS seatNumber,
+            comment,
+            status,
+            create_time AS createTime,
+            update_time AS updateTime
+        FROM ordered
+        WHERE id = #{orderId}
+    </select>
+
+    <update id="updateOrderStatus">
+        UPDATE ordered
+        SET status = #{status},
+            update_time = NOW()
+        WHERE id = #{orderId}
+    </update>
+
 </mapper>

@@ -87,4 +87,32 @@ public class WxOrderServiceImpl implements WxOrderService {
 
         return orders;
     }
+
+    @Override
+    @Transactional
+    public void cancel(Integer orderId) {
+        Integer wxuserId = CurrentHolder.getCurrentId();
+        if (wxuserId == null) {
+            throw new RuntimeException("用户未登录");
+        }
+
+        if (orderId == null) {
+            throw new RuntimeException("订单ID不能为空");
+        }
+
+        Order order = wxOrderMapper.selectOrderById(orderId);
+        if (order == null) {
+            throw new RuntimeException("订单不存在");
+        }
+
+        if (!order.getWxuserID().equals(wxuserId)) {
+            throw new RuntimeException("无权操作此订单");
+        }
+
+        if (order.getStatus() != 0) {
+            throw new RuntimeException("只能取消待处理的订单");
+        }
+
+        wxOrderMapper.updateOrderStatus(orderId, 2);
+    }
 }
