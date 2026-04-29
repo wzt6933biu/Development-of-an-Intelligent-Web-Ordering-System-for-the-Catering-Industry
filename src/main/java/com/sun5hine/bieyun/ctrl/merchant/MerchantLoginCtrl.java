@@ -2,6 +2,7 @@ package com.sun5hine.bieyun.ctrl.merchant;
 
 import com.sun5hine.bieyun.pojo.dto.LoginDTO;
 import com.sun5hine.bieyun.pojo.dto.RegisDTO;
+import com.sun5hine.bieyun.pojo.entity.User;
 import com.sun5hine.bieyun.pojo.result.Result;
 import com.sun5hine.bieyun.pojo.vo.LoginVO;
 import com.sun5hine.bieyun.service.merchant.MerchantLoginService;
@@ -54,11 +55,12 @@ public class MerchantLoginCtrl {
     }
 
     @PostMapping("/update")
-    public Result update(@RequestBody Map<String, String> params) {
+    public Result update(@RequestBody User user) {
         log.info("商户修改信息");
+        System.out.println(user.getUsername());
+        System.out.println(user.getAvatar());
         try {
-            String avatar = params.get("avatar");
-            merchantLoginService.update(avatar);
+            merchantLoginService.update(user);
             return Result.success("修改成功");
         } catch (Exception e) {
             log.error("修改失败", e);

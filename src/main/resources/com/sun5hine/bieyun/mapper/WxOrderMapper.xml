@@ -13,9 +13,23 @@
         INSERT INTO ordered_item (order_id, dish_id, count, price, create_time)
         VALUES
         <foreach collection="list" item="item" separator=",">
-            (#{item.orderID}, #{item.dishID}, #{item.count}, #{item.price}, NOW())
+            (#{item.orderId}, #{item.dishId}, #{item.count}, #{item.price}, NOW())
         </foreach>
     </insert>
+
+    <select id="selectOrderItemsByOrderId" resultType="com.sun5hine.bieyun.pojo.entity.OrderItem">
+        SELECT
+            oi.id,
+            oi.order_id AS orderId,
+            oi.dish_id AS dishId,
+            d.name AS name,
+            oi.count,
+            oi.price,
+            oi.create_time AS createTime
+        FROM ordered_item oi
+        LEFT JOIN dish d ON oi.dish_id = d.id
+        WHERE oi.order_id = #{orderId}
+    </select>
 
     <select id="selectOrderList" resultType="com.sun5hine.bieyun.pojo.vo.WxOrderListVO">
         SELECT
@@ -33,17 +47,4 @@
         ORDER BY o.create_time DESC
     </select>
 
-    <select id="selectOrderItemsByOrderId" resultType="com.sun5hine.bieyun.pojo.entity.OrderItem">
-        SELECT
-            oi.id,
-            oi.order_id AS orderID,
-            oi.dish_id AS dishID,
-            d.name AS name,
-            oi.count,
-            oi.price,
-            oi.create_time AS createTime
-        FROM ordered_item oi
-        LEFT JOIN dish d ON oi.dish_id = d.id
-        WHERE oi.order_id = #{orderId}
-    </select>
 </mapper>

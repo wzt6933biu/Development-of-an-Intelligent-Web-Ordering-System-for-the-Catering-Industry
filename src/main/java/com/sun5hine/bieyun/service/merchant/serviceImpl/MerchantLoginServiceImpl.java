@@ -74,7 +74,7 @@ public class MerchantLoginServiceImpl implements MerchantLoginService {
     }
 
     @Override
-    public void update(String avatar) {
-        merchantLoginMapper.update(avatar, CurrentHolder.getCurrentId());
+    public void update(User user) {
+        merchantLoginMapper.update(user, CurrentHolder.getCurrentId());
     }
 }

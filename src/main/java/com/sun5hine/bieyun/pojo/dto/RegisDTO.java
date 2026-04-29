@@ -7,4 +7,5 @@ public class RegisDTO {
     private String username;
     private String phone;
     private String password;
+    private String avatar;
 }

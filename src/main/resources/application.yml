@@ -18,3 +18,10 @@ aliyun:
 wechat:
   app-id: wxab598c2bcdb6caf7
   app-secret: 994787cc1721a548bfb92da4ffb1e018
+
+# 豆包AI配置
+doubao:
+  api-key: ark-8b5541dd-0268-450d-85a0-a53800147a91-19109
+  api-url: https://ark.cn-beijing.volces.com/api/v3/responses
+  model: doubao-seed-1-8-251228
+  timeout: 60000

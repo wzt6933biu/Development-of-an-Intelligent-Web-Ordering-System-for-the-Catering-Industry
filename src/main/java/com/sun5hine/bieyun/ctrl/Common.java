@@ -31,4 +31,10 @@ public class Common {
         String url =aliyunOSSOperator.upload(file.getBytes(), file.getOriginalFilename());
         return Result.success(url);
     }
+    @PostMapping("/merchant/upload")
+    public Result merchantupload(MultipartFile file) throws Exception {
+        log.info("上传文件");
+        String url =aliyunOSSOperator.upload(file.getBytes(), file.getOriginalFilename());
+        return Result.success(url);
+    }
 }
