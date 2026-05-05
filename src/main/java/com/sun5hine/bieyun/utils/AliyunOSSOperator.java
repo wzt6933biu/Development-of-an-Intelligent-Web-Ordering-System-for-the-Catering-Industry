@@ -4,7 +4,6 @@ import com.aliyun.oss.ClientBuilderConfiguration;
 import com.aliyun.oss.OSS;
 import com.aliyun.oss.OSSClientBuilder;
 import com.aliyun.oss.common.auth.CredentialsProviderFactory;
-import com.aliyun.oss.common.auth.EnvironmentVariableCredentialsProvider;
 import com.aliyun.oss.common.comm.SignVersion;
 
 import java.io.ByteArrayInputStream;
@@ -25,8 +24,8 @@ public class AliyunOSSOperator {
         String endpoint = aliyunOSSProperties.getEndpoint();
         String bucketName = aliyunOSSProperties.getBucketName();
         String region = aliyunOSSProperties.getRegion();
-
-        EnvironmentVariableCredentialsProvider credentialsProvider = CredentialsProviderFactory.newEnvironmentVariableCredentialsProvider();
+        String accessKeyId = aliyunOSSProperties.getAccessKeyId();
+        String accessKeySecret = aliyunOSSProperties.getAccessKeySecret();
 
         String dir = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy/MM"));
 
@@ -38,7 +37,7 @@ public class AliyunOSSOperator {
         clientBuilderConfiguration.setSignatureVersion(SignVersion.V4);
         OSS ossClient = OSSClientBuilder.create()
                 .endpoint(endpoint)
-                .credentialsProvider(credentialsProvider)
+                .credentialsProvider(CredentialsProviderFactory.newDefaultCredentialProvider(accessKeyId, accessKeySecret))
                 .clientConfiguration(clientBuilderConfiguration)
                 .region(region)
                 .build();

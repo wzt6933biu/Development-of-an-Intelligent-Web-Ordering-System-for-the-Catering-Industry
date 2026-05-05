@@ -8,15 +8,19 @@ public class AliyunOSSProperties {
     private String endpoint;
     private String bucketName;
     private String region;
+    private String accessKeyId;
+    private String accessKeySecret;
 
 
     public AliyunOSSProperties() {
     }
 
-    public AliyunOSSProperties(String endpoint, String bucketName, String region) {
+    public AliyunOSSProperties(String endpoint, String bucketName, String region, String accessKeyId, String accessKeySecret) {
         this.endpoint = endpoint;
         this.bucketName = bucketName;
         this.region = region;
+        this.accessKeyId = accessKeyId;
+        this.accessKeySecret = accessKeySecret;
     }
 
     /**
@@ -67,7 +71,39 @@ public class AliyunOSSProperties {
         this.region = region;
     }
 
+    /**
+     * 获取
+     * @return accessKeyId
+     */
+    public String getAccessKeyId() {
+        return accessKeyId;
+    }
+
+    /**
+     * 设置
+     * @param accessKeyId
+     */
+    public void setAccessKeyId(String accessKeyId) {
+        this.accessKeyId = accessKeyId;
+    }
+
+    /**
+     * 获取
+     * @return accessKeySecret
+     */
+    public String getAccessKeySecret() {
+        return accessKeySecret;
+    }
+
+    /**
+     * 设置
+     * @param accessKeySecret
+     */
+    public void setAccessKeySecret(String accessKeySecret) {
+        this.accessKeySecret = accessKeySecret;
+    }
+
     public String toString() {
-        return "AliyunOSSProperties{endpoint = " + endpoint + ", bucketName = " + bucketName + ", region = " + region + "}";
+        return "AliyunOSSProperties{endpoint = " + endpoint + ", bucketName = " + bucketName + ", region = " + region + ", accessKeyId = " + accessKeyId + ", accessKeySecret = " + accessKeySecret + "}";
     }
 }
